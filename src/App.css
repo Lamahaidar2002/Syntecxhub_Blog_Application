@@ -110,3 +110,166 @@ button:hover {
   margin-top: 12px;
   font-size: 16px;
 }
+
+.auth-card textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+}
+
+.auth-card textarea:focus {
+  outline: 2px solid #6366f1;
+}
+/* Homepage hero */
+
+.hero {
+  padding-bottom: 70px;
+}
+
+/* Blog posts section */
+
+.posts-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 0;
+  scroll-margin-top: 30px;
+}
+
+.posts-section h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+/* Blog posts grid */
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 24px;
+}
+
+/* Individual post card */
+
+.post-card {
+  min-width: 0;
+  background-color: white;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  text-align: left;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.post-card h3 {
+  font-size: 22px;
+  color: #1e293b;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.post-card .post-meta {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 16px;
+}
+
+.post-card .post-content {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #334155;
+  margin-bottom: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+  }
+
+  main {
+    padding: 50px 16px;
+  }
+
+  main h2 {
+    font-size: 30px;
+  }
+
+  .posts-section h2 {
+    font-size: 26px;
+  }
+
+  .auth-card {
+    padding: 24px;
+  }
+
+  .posts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Post action buttons */
+
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.post-actions button {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Delete button */
+
+.post-actions .delete-button {
+  background-color: #dc2626;
+}
+
+.post-actions .delete-button:hover {
+  background-color: #b91c1c;
+}
+
+/* Disabled buttons */
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Edit Post cancel button */
+
+.auth-card > button {
+  width: 100%;
+  margin-top: 12px;
+  background-color: #e2e8f0;
+  color: #334155;
+}
+
+.auth-card > button:hover {
+  background-color: #cbd5e1;
+}
