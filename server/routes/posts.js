@@ -5,10 +5,30 @@ import authMiddleware from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
+function isValidImageUrl(image, userId) {
+  if (image === '') return true;
+
+  if (typeof image !== 'string') return false;
+
+  const prefix = `${process.env.SUPABASE_URL}/storage/v1/object/public/blog-images/${userId}/`;
+
+  if (!image.startsWith(prefix)) return false;
+
+  const fileName = image.slice(prefix.length);
+
+  return /^[a-f0-9-]{36}\.(jpg|png|webp)$/.test(fileName);
+}
+
 // CREATE a post
 router.post('/', authMiddleware, async (req, res) => {
   try {
-    const { title, content } = req.body;
+    const { title, content, image = '' } = req.body;
+
+    if (!isValidImageUrl(image, req.userId)) {
+      return res.status(400).json({
+        message: 'Invalid image URL',
+      });
+    }
 
     if (
       typeof title !== 'string' ||
@@ -24,6 +44,7 @@ router.post('/', authMiddleware, async (req, res) => {
     const post = await Post.create({
       title,
       content,
+      image,
       author: req.userId,
     });
 
