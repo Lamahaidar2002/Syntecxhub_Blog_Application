@@ -77,6 +77,7 @@ router.post('/', authMiddleware, (req, res) => {
     } catch (error) {
       console.error('Image upload error:', {
         name: error.name,
+        message: error.message,
         status: error.statusCode || error.status,
         code: error.code,
       });
