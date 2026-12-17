@@ -5,6 +5,7 @@ import authMiddleware from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
+// Validate the cover image URL
 function isValidImageUrl(image, userId) {
   if (image === '') return true;
 
@@ -14,20 +15,14 @@ function isValidImageUrl(image, userId) {
 
   const prefix = `${baseUrl}/storage/v1/object/public/blog-images/${userId}/`;
 
-  console.log('Received image URL:', JSON.stringify(image));
-  console.log('Expected prefix:', JSON.stringify(prefix));
-  console.log('Prefix matches:', image.startsWith(prefix));
-
   if (!image.startsWith(prefix)) return false;
 
   const fileName = image.slice(prefix.length);
 
-  console.log('Received filename:', JSON.stringify(fileName));
-
   return /^[a-f0-9-]{36}\.(jpg|png|webp)$/.test(fileName);
 }
 
-// CREATE a post
+// Create a new post
 router.post('/', authMiddleware, async (req, res) => {
   try {
     const { title, content, image = '' } = req.body;
@@ -67,7 +62,7 @@ router.post('/', authMiddleware, async (req, res) => {
   }
 });
 
-// READ all posts
+// Get all posts
 router.get('/', async (req, res) => {
   try {
     const posts = await Post.find()
@@ -82,7 +77,7 @@ router.get('/', async (req, res) => {
   }
 });
 
-// READ a single post
+// Get a single post
 router.get('/:id', async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
@@ -107,7 +102,7 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// UPDATE a post
+// Update an existing post
 router.put('/:id', authMiddleware, async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
@@ -159,7 +154,7 @@ router.put('/:id', authMiddleware, async (req, res) => {
   }
 });
 
-// DELETE a post
+// Delete a post
 router.delete('/:id', authMiddleware, async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
