@@ -10,7 +10,9 @@ function isValidImageUrl(image, userId) {
 
   if (typeof image !== 'string') return false;
 
-  const prefix = `${process.env.SUPABASE_URL}/storage/v1/object/public/blog-images/${userId}/`;
+  const baseUrl = process.env.SUPABASE_URL.trim().replace(/\/+$/, '');
+
+  const prefix = `${baseUrl}/storage/v1/object/public/blog-images/${userId}/`;
 
   if (!image.startsWith(prefix)) return false;
 
