@@ -14,9 +14,15 @@ function isValidImageUrl(image, userId) {
 
   const prefix = `${baseUrl}/storage/v1/object/public/blog-images/${userId}/`;
 
+  console.log('Received image URL:', JSON.stringify(image));
+  console.log('Expected prefix:', JSON.stringify(prefix));
+  console.log('Prefix matches:', image.startsWith(prefix));
+
   if (!image.startsWith(prefix)) return false;
 
   const fileName = image.slice(prefix.length);
+
+  console.log('Received filename:', JSON.stringify(fileName));
 
   return /^[a-f0-9-]{36}\.(jpg|png|webp)$/.test(fileName);
 }
