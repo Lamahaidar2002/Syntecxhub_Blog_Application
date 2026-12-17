@@ -273,3 +273,15 @@ button:disabled {
 .auth-card > button:hover {
   background-color: #cbd5e1;
 }
+
+@media (max-width: 600px) {
+  .hero h2 {
+    font-size: 26px;
+    overflow-wrap: anywhere;
+  }
+
+  .hero p {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+}
