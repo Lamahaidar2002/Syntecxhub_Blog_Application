@@ -99,15 +99,17 @@ function EditPost() {
 
         {!loading && canEdit && (
           <form onSubmit={handleUpdate}>
-            <label>Title</label>
+            <label htmlFor="edit-post-title">Title</label>
             <input
+              id="edit-post-title"
+              name="title"
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               required
             />
 
-            <label>Content</label>
+            <span id="post-content-label">Content</span>
 
             <RichTextEditor content={content} onChange={setContent} />
 

@@ -111,8 +111,10 @@ function CreatePost() {
         <p>Share your thoughts with the BlogSpace community.</p>
 
         <form onSubmit={handleCreatePost}>
-          <label>Title</label>
+          <label htmlFor="post-title">Title</label>
           <input
+            id="post-title"
+            name="title"
             type="text"
             placeholder="Enter post title"
             value={title}
@@ -120,7 +122,7 @@ function CreatePost() {
             required
           />
 
-          <label>Content</label>
+          <span id="post-content-label">Content</span>
           <RichTextEditor content={content} onChange={setContent} />
 
           <label htmlFor="post-image">Cover Image (Optional)</label>

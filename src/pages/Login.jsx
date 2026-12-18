@@ -11,6 +11,7 @@ function Login({ setIsLoggedIn }) {
 
   const handleLogin = async (e) => {
     e.preventDefault();
+
     setLoading(true);
     setMessage('');
 
@@ -36,10 +37,9 @@ function Login({ setIsLoggedIn }) {
         sessionStorage.setItem('user', JSON.stringify(data.user));
 
         setIsLoggedIn(true);
-
         navigate('/');
       } else {
-        setMessage(data.message);
+        setMessage(data.message || 'Login failed');
       }
     } catch (error) {
       setMessage('Unable to connect to the server');
@@ -55,19 +55,27 @@ function Login({ setIsLoggedIn }) {
         <p>Welcome back to BlogSpace.</p>
 
         <form onSubmit={handleLogin}>
-          <label>Email</label>
+          <label htmlFor="login-email">Email</label>
+
           <input
+            id="login-email"
+            name="email"
             type="email"
             placeholder="Enter your email"
+            autoComplete="username"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
 
-          <label>Password</label>
+          <label htmlFor="login-password">Password</label>
+
           <input
+            id="login-password"
+            name="password"
             type="password"
             placeholder="Enter your password"
+            autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required

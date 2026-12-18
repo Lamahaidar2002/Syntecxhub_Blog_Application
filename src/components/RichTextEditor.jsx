@@ -6,6 +6,13 @@ function RichTextEditor({ content, onChange }) {
   const editor = useEditor({
     extensions: [StarterKit],
     content: content || '',
+    editorProps: {
+      attributes: {
+        role: 'textbox',
+        'aria-labelledby': 'post-content-label',
+        'aria-multiline': 'true',
+      },
+    },
     onUpdate: ({ editor }) => {
       onChange(editor.isEmpty ? '' : editor.getHTML());
     },

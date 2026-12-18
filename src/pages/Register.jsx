@@ -9,6 +9,7 @@ function Register() {
 
   const handleRegister = async (e) => {
     e.preventDefault();
+
     setLoading(true);
     setMessage('');
 
@@ -30,12 +31,14 @@ function Register() {
 
       const data = await response.json();
 
-      setMessage(data.message);
-
       if (response.ok) {
+        setMessage(data.message || 'User registered successfully');
+
         setName('');
         setEmail('');
         setPassword('');
+      } else {
+        setMessage(data.message || 'Registration failed');
       }
     } catch (error) {
       setMessage('Unable to connect to the server');
@@ -47,32 +50,44 @@ function Register() {
   return (
     <main>
       <div className="auth-card">
-        <h2>Create an Account</h2>
-        <p>Join the BlogSpace community.</p>
+        <h2>Register</h2>
+        <p>Create your BlogSpace account.</p>
 
         <form onSubmit={handleRegister}>
-          <label>Full Name</label>
+          <label htmlFor="register-name">Name</label>
+
           <input
+            id="register-name"
+            name="name"
             type="text"
             placeholder="Enter your name"
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
           />
 
-          <label>Email</label>
+          <label htmlFor="register-email">Email</label>
+
           <input
+            id="register-email"
+            name="email"
             type="email"
             placeholder="Enter your email"
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
 
-          <label>Password</label>
+          <label htmlFor="register-password">Password</label>
+
           <input
+            id="register-password"
+            name="password"
             type="password"
-            placeholder="Create a password"
+            placeholder="Enter your password"
+            autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             minLength={8}
