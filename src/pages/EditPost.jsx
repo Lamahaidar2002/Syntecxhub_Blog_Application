@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import RichTextEditor from '../components/RichTextEditor';
 
 function EditPost() {
   const [title, setTitle] = useState('');
@@ -50,6 +51,10 @@ function EditPost() {
 
   const handleUpdate = async (e) => {
     e.preventDefault();
+    if (!title.trim() || !content.trim()) {
+      setMessage('Title and content are required');
+      return;
+    }
     setSaving(true);
     setMessage('');
 
@@ -103,12 +108,8 @@ function EditPost() {
             />
 
             <label>Content</label>
-            <textarea
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
-              rows={8}
-              required
-            />
+
+            <RichTextEditor content={content} onChange={setContent} />
 
             <button type="submit" disabled={saving}>
               {saving ? 'Saving...' : 'Save Changes'}

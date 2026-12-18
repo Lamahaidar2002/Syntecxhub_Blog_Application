@@ -1,21 +1,78 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import RichTextEditor from '../components/RichTextEditor';
 
 function CreatePost() {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
+  const [image, setImage] = useState(null);
 
   const navigate = useNavigate();
 
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+
+    setMessage('');
+    setImage(null);
+
+    if (!file) return;
+
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+    if (!allowedTypes.includes(file.type)) {
+      setMessage('Only JPEG, PNG and WebP images are allowed');
+      e.target.value = '';
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setMessage('Image must be smaller than or equal to 5 MB');
+      e.target.value = '';
+      return;
+    }
+
+    setImage(file);
+  };
   const handleCreatePost = async (e) => {
     e.preventDefault();
+    if (!title.trim() || !content.trim()) {
+      setMessage('Title and content are required');
+      return;
+    }
     setLoading(true);
     setMessage('');
 
     try {
       const token = sessionStorage.getItem('token');
+
+      let imageUrl = '';
+
+      if (image) {
+        const formData = new FormData();
+        formData.append('image', image);
+
+        const uploadResponse = await fetch(
+          'https://blogspace-api-db7u.onrender.com/api/upload',
+          {
+            method: 'POST',
+            headers: {
+              Authorization: 'Bearer ' + token,
+            },
+            body: formData,
+          }
+        );
+
+        const uploadData = await uploadResponse.json();
+
+        if (!uploadResponse.ok) {
+          setMessage(uploadData.message || 'Image upload failed');
+          return;
+        }
+
+        imageUrl = uploadData.imageUrl;
+      }
 
       const response = await fetch(
         'https://blogspace-api-db7u.onrender.com/api/posts',
@@ -28,6 +85,7 @@ function CreatePost() {
           body: JSON.stringify({
             title,
             content,
+            image: imageUrl,
           }),
         }
       );
@@ -63,13 +121,19 @@ function CreatePost() {
           />
 
           <label>Content</label>
-          <textarea
-            placeholder="Write your blog post..."
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-            rows={8}
-            required
+          <RichTextEditor content={content} onChange={setContent} />
+
+          <label htmlFor="post-image">Cover Image (Optional)</label>
+
+          <input
+            id="post-image"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={handleImageChange}
+            disabled={loading}
           />
+
+          {image && <small>Selected image: {image.name}</small>}
 
           <button type="submit" disabled={loading}>
             {loading ? 'Publishing...' : 'Publish Post'}

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import DOMPurify from 'dompurify';
 
 function Home() {
   const [posts, setPosts] = useState([]);
@@ -104,6 +105,15 @@ function Home() {
         <div className="posts-grid">
           {posts.map((post) => (
             <article className="post-card" key={post._id}>
+              {post.image && (
+                <img
+                  className="post-image"
+                  src={post.image}
+                  alt={`Cover image for ${post.title}`}
+                  loading="lazy"
+                />
+              )}
+
               <h3>{post.title}</h3>
 
               <p className="post-meta">
@@ -112,7 +122,39 @@ function Home() {
                 {new Date(post.createdAt).toLocaleDateString()}
               </p>
 
-              <p className="post-content">{post.content}</p>
+              <div
+                className="post-content"
+                dangerouslySetInnerHTML={{
+                  __html: DOMPurify.sanitize(post.content, {
+                    ALLOWED_TAGS: [
+                      'p',
+                      'br',
+                      'strong',
+                      'b',
+                      'em',
+                      'i',
+                      's',
+                      'h1',
+                      'h2',
+                      'h3',
+                      'h4',
+                      'h5',
+                      'h6',
+                      'ul',
+                      'ol',
+                      'li',
+                      'blockquote',
+                      'code',
+                      'pre',
+                      'hr',
+                      'a',
+                    ],
+                    ALLOWED_ATTR: ['href', 'start'],
+                    ALLOW_DATA_ATTR: false,
+                    ALLOW_ARIA_ATTR: false,
+                  }),
+                }}
+              />
 
               {currentUser && currentUser.id === post.author?._id && (
                 <div className="post-actions">

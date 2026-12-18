@@ -2,8 +2,54 @@ import express from 'express';
 import mongoose from 'mongoose';
 import Post from '../models/Post.js';
 import authMiddleware from '../middleware/authMiddleware.js';
+import sanitizeHtml from 'sanitize-html';
 
 const router = express.Router();
+
+function sanitizeContent(content) {
+  return sanitizeHtml(content, {
+    allowedTags: [
+      'p',
+      'br',
+      'strong',
+      'b',
+      'em',
+      'i',
+      's',
+      'h1',
+      'h2',
+      'h3',
+      'h4',
+      'h5',
+      'h6',
+      'ul',
+      'ol',
+      'li',
+      'blockquote',
+      'code',
+      'pre',
+      'hr',
+      'a',
+    ],
+    allowedAttributes: {
+      a: ['href'],
+      ol: ['start'],
+    },
+    allowedSchemes: ['http', 'https', 'mailto'],
+    allowProtocolRelative: false,
+  });
+}
+
+function hasTextContent(content) {
+  return (
+    sanitizeHtml(content, {
+      allowedTags: [],
+      allowedAttributes: {},
+    })
+      .replace(/&nbsp;|&#160;|&#xA0;/gi, ' ')
+      .trim().length > 0
+  );
+}
 
 // Validate the cover image URL
 function isValidImageUrl(image, userId) {
@@ -44,9 +90,17 @@ router.post('/', authMiddleware, async (req, res) => {
       });
     }
 
+    const cleanContent = sanitizeContent(content);
+
+    if (!hasTextContent(cleanContent)) {
+      return res.status(400).json({
+        message: 'Content cannot be empty',
+      });
+    }
+
     const post = await Post.create({
       title,
-      content,
+      content: cleanContent,
       image,
       author: req.userId,
     });
@@ -138,8 +192,16 @@ router.put('/:id', authMiddleware, async (req, res) => {
       });
     }
 
+    const cleanContent = sanitizeContent(content);
+
+    if (!hasTextContent(cleanContent)) {
+      return res.status(400).json({
+        message: 'Content cannot be empty',
+      });
+    }
+
     post.title = title;
-    post.content = content;
+    post.content = cleanContent;
 
     await post.save();
 
